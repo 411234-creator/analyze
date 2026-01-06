@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI 靈感寫作助手 - 利用人工智能幫助你創作各種類型的文章">
+    <title>AI 靈感寫作助手</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- 導航欄 -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <span class="logo-icon">✨</span>
+                    <h1>AI 靈感寫作助手</h1>
+                </div>
+                <div class="nav-links">
+                    <button class="nav-btn active" onclick="switchTab('create')">
+                        <span>✍️ 創作</span>
+                    </button>
+                    <button class="nav-btn" onclick="switchTab('history')">
+                        <span>📚 歷史</span>
+                    </button>
+                    <button class="nav-btn" onclick="switchTab('settings')">
+                        <span>⚙️ 設置</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 主容器 -->
+        <main class="main-content">
+            <!-- 標籤頁 1: 創作頁面 -->
+            <div id="create-tab" class="tab-content active">
+                <div class="page-header">
+                    <h2>開始創作</h2>
+                    <p>輸入你的想法，讓 AI 幫你創作精彩內容</p>
+                </div>
+
+                <div class="content-wrapper">
+                    <!-- 輸入區域 -->
+                    <section class="input-section">
+                        <div class="form-group">
+                            <label for="topic">📝 文章主題 *</label>
+                            <input 
+                                type="text" 
+                                id="topic" 
+                                class="form-control"
+                                placeholder="例如：如何在家工作保持高效率、AI 對未來社會的影響..."
+                                maxlength="200"
+                            >
+                            <small class="char-count"><span id="topic-count">0</span>/200</small>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="category">📂 文章類別 *</label>
+                                <select id="category" class="form-control">
+                                    <option value="">-- 請選擇 --</option>
+                                    <option value="novel">小說故事</option>
+                                    <option value="news">新聞報導</option>
+                                    <option value="essay">散文隨筆</option>
+                                    <option value="technical">技術文章</option>
+                                    <option value="review">影評書評</option>
+                                    <option value="guide">實用指南</option>
+                                    <option value="other">其他</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tone">🎭 寫作風格 *</label>
+                                <select id="tone" class="form-control">
+                                    <option value="">-- 請選擇 --</option>
+                                    <option value="humorous">幽默搞笑</option>
+                                    <option value="formal">正式專業</option>
+                                    <option value="creative">創意新奇</option>
+                                    <option value="emotional">情感感人</option>
+                                    <option value="serious">嚴肅深思</option>
+                                    <option value="casual">輕鬆隨意</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="audience">👥 目標讀者 *</label>
+                                <select id="audience" class="form-control">
+                                    <option value="">-- 請選擇 --</option>
+                                    <option value="general">一般大眾</option>
+                                    <option value="students">學生</option>
+                                    <option value="professionals">專業人士</option>
+                                    <option value="children">兒童</option>
+                                    <option value="elderly">銀髮族</option>
+                                    <option value="geeks">科技愛好者</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="wordCount">📊 目標字數</label>
+                                <input 
+                                    type="number" 
+                                    id="wordCount" 
+                                    class="form-control"
+                                    placeholder="例如：500, 1000, 2000"
+                                    min="100"
+                                    max="5000"
+                                    value="500"
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="keywords">🔑 關鍵字 (可選)</label>
+                            <input 
+                                type="text" 
+                                id="keywords" 
+                                class="form-control"
+                                placeholder="多個關鍵字用逗號分隔，例如：創新,科技,未來"
+                                maxlength="200"
+                            >
+                            <small class="char-count"><span id="keywords-count">0</span>/200</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="context">💭 背景或額外描述 (可選)</label>
+                            <textarea 
+                                id="context" 
+                                class="form-control textarea"
+                                placeholder="提供更多細節幫助 AI 更好地理解你的需求。例如：文章的背景設定、時間線、特殊要求等..."
+                                rows="4"
+                                maxlength="1000"
+                            ></textarea>
+                            <small class="char-count"><span id="context-count">0</span>/1000</small>
+                        </div>
+
+                        <div class="form-group advanced-options">
+                            <label>
+                                <input type="checkbox" id="showAdvanced">
+                                <span>⚙️ 進階選項</span>
+                            </label>
+                        </div>
+
+                        <!-- 進階選項 (隱藏) -->
+                        <div id="advanced-section" class="advanced-section" style="display: none;">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="temperature">溫度 (創意度)</label>
+                                    <input 
+                                        type="range" 
+                                        id="temperature" 
+                                        min="0" 
+                                        max="2" 
+                                        step="0.1"
+                                        value="0.7"
+                                        class="slider"
+                                    >
+                                    <span id="temp-value">0.7</span>
+                                    <small>低 = 更穩定，高 = 更創意</small>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="topP">多樣性</label>
+                                    <input 
+                                        type="range" 
+                                        id="topP" 
+                                        min="0" 
+                                        max="1" 
+                                        step="0.1"
+                                        value="0.9"
+                                        class="slider"
+                                    >
+                                    <span id="topP-value">0.9</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 按鈕組 -->
+                        <div class="button-group">
+                            <button id="generateBtn" class="btn btn-primary" onclick="generateContent()">
+                                <span class="btn-icon">🚀</span>
+                                開始創作
+                            </button>
+                            <button id="clearBtn" class="btn btn-secondary" onclick="clearForm()">
+                                <span class="btn-icon">🔄</span>
+                                清除表單
+                            </button>
+                        </div>
+                    </section>
+
+                    <!-- 結果區域 -->
+                    <section class="result-section">
+                        <div class="result-header">
+                            <h3>📄 生成結果</h3>
+                            <div class="result-actions" id="resultActions" style="display: none;">
+                                <button class="btn-action" onclick="copyToClipboard()" title="複製">📋</button>
+                                <button class="btn-action" onclick="downloadAsText()" title="下載為文本">📥</button>
+                                <button class="btn-action" onclick="downloadAsMarkdown()" title="下載為 Markdown">📝</button>
+                                <button class="btn-action" onclick="saveToCloud()" title="保存到雲端">☁️</button>
+                            </div>
+                        </div>
+
+                        <!-- 加載狀態 -->
+                        <div id="loadingState" class="loading-state" style="display: none;">
+                            <div class="spinner"></div>
+                            <p>AI 正在為你創作中...</p>
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                        </div>
+
+                        <!-- 錯誤狀態 -->
+                        <div id="errorState" class="error-state" style="display: none;">
+                            <p class="error-message"></p>
+                            <button class="btn btn-secondary" onclick="hideError()">關閉</button>
+                        </div>
+
+                        <!-- 結果內容 -->
+                        <div id="resultContent" class="result-content" style="display: none;">
+                            <div class="result-meta">
+                                <h4 id="resultTitle">標題</h4>
+                                <div class="meta-info">
+                                    <span id="resultTime"></span>
+                                    <span id="resultWordCount"></span>
+                                </div>
+                            </div>
+                            <div id="resultText" class="result-text"></div>
+                        </div>
+
+                        <!-- 初始提示 -->
+                        <div id="emptyState" class="empty-state">
+                            <p>👈 填寫左側表單並點擊「開始創作」</p>
+                            <p>AI 將根據你的要求生成獨特的文章內容</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- 標籤頁 2: 歷史頁面 -->
+            <div id="history-tab" class="tab-content">
+                <div class="page-header">
+                    <h2>我的創作歷史</h2>
+                    <p>查看和管理你所有保存的文章</p>
+                </div>
+
+                <div class="history-controls">
+                    <input 
+                        type="text" 
+                        id="searchBox" 
+                        class="form-control"
+                        placeholder="🔍 搜索文章標題或主題..."
+                    >
+                    <button class="btn btn-secondary" onclick="loadHistory()">
+                        <span>🔄 重新加載</span>
+                    </button>
+                </div>
+
+                <div id="historyContent">
+                    <!-- 加載指示器 -->
+                    <div id="historyLoading" class="loading-state" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>正在加載歷史記錄...</p>
+                    </div>
+
+                    <!-- 歷史列表 -->
+                    <ul id="historyList" class="history-list"></ul>
+
+                    <!-- 空狀態 -->
+                    <div id="historyEmpty" class="empty-state">
+                        <p>📭 還沒有保存的文章</p>
+                        <p>回到「創作」標籤，生成後保存你的第一篇文章吧！</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 標籤頁 3: 設置頁面 -->
+            <div id="settings-tab" class="tab-content">
+                <div class="page-header">
+                    <h2>設置</h2>
+                    <p>配置你的 AI 寫作助手</p>
+                </div>
+
+                <div class="settings-container">
+                    <section class="settings-section">
+                        <h3>🔌 API 配置</h3>
+                        <div class="setting-item">
+                            <label>GAS Web App URL</label>
+                            <input 
+                                type="text" 
+                                id="gasUrl" 
+                                class="form-control"
+                                placeholder="https://script.google.com/macros/d/YOUR_ID/userweb/exec"
+                            >
+                            <small>填寫你的 Google Apps Script Web App 地址</small>
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Google Sheets ID</label>
+                            <input 
+                                type="text" 
+                                id="sheetId" 
+                                class="form-control"
+                                placeholder="你的試算表 ID"
+                            >
+                            <small>從 Google Sheets URL 中複製 ID</small>
+                        </div>
+                    </section>
+
+                    <section class="settings-section">
+                        <h3>🎨 外觀設置</h3>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="darkMode">
+                                <span>深色模式</span>
+                            </label>
+                        </div>
+
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="autoSave" checked>
+                                <span>自動保存文章</span>
+                            </label>
+                            <small>保存時會自動記錄到 Google Sheets</small>
+                        </div>
+                    </section>
+
+                    <section class="settings-section">
+                        <h3>📊 AI 預設值</h3>
+                        <div class="setting-item">
+                            <label>預設字數</label>
+                            <input 
+                                type="number" 
+                                id="defaultWordCount" 
+                                class="form-control"
+                                value="500"
+                                min="100"
+                                max="5000"
+                            >
+                        </div>
+
+                        <div class="setting-item">
+                            <label>預設風格</label>
+                            <select id="defaultTone" class="form-control">
+                                <option value="formal">正式專業</option>
+                                <option value="casual">輕鬆隨意</option>
+                                <option value="humorous">幽默搞笑</option>
+                                <option value="creative">創意新奇</option>
+                            </select>
+                        </div>
+                    </section>
+
+                    <section class="settings-section">
+                        <h3>ℹ️ 關於</h3>
+                        <div class="about-info">
+                            <p><strong>AI 靈感寫作助手</strong></p>
+                            <p>版本: 1.0.0</p>
+                            <p>一個基於 HTML5、Google Apps Script 和 Google Sheets 的免費 AI 寫作平台。</p>
+                            <p style="margin-top: 1rem;">
+                                <a href="https://github.com" target="_blank">📖 查看文檔</a> | 
+                                <a href="https://github.com" target="_blank">⭐ GitHub</a>
+                            </p>
+                        </div>
+                    </section>
+
+                    <button class="btn btn-primary" onclick="saveSettings()">
+                        💾 保存設置
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- 底部提示 -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
